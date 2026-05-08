@@ -98,6 +98,10 @@ export default function Nav(){
                             <li className="fw-bolder fs-2 text-center">{user.name}</li>
                             <li><hr className="dropdown-divider"></hr></li>
                             <li><button className="dropdown-item" type="button" onClick={()=>navigate("/userInfo")}>Profile</button></li>
+                            {user.role === "lawyer" && 
+                            <li><button className="dropdown-item" type="button" onClick={()=>{
+                                navigate("/lawyer/dashboard")
+                            }}>My Lawyer Profile</button></li>}
                             <li><button className="dropdown-item" type="button">My Appointment</button></li>
                             <li><button className="dropdown-item" type="button">Booking History</button></li>
                             <li><hr className="dropdown-divider"></hr></li>

@@ -12,6 +12,7 @@ use App\Http\Controllers\LawyerFilesController;
 use App\Http\Controllers\AvailableSlotController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\SpecialzationController;
+use App\Http\Controllers\Api\Lawyer\LawyerModuleController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -89,3 +90,17 @@ Route::middleware(['auth:sanctum', 'roles:3'])->group(function(){
 Route::post('/login', [AuthController::class , 'login']);
 Route::post('/register', [AuthController::class , 'register']);
 Route::post('/logout', [AuthController::class , 'logout'])->middleware('auth:sanctum');
+
+Route::middleware(['auth:sanctum', 'roles:3'])->prefix('lawyer')->group(function () {
+    Route::get('/dashboard', [LawyerModuleController::class, 'dashboard']);
+    Route::get('/profile', [LawyerModuleController::class, 'profile']);
+    Route::post('/profile', [LawyerModuleController::class, 'updateProfile']);
+
+    Route::get('/specializations', [LawyerModuleController::class, 'specializations']);
+    Route::post('/specializations', [LawyerModuleController::class, 'syncSpecializations']);
+
+    Route::get('/slots', [LawyerModuleController::class, 'slots']);
+    Route::post('/slots', [LawyerModuleController::class, 'storeSlot']);
+    Route::put('/slots/{id}', [LawyerModuleController::class, 'updateSlot']);
+    Route::delete('/slots/{id}', [LawyerModuleController::class, 'deleteSlot']);
+});
