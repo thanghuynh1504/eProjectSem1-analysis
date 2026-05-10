@@ -26,6 +26,8 @@ import LawyerDashboardPage from './pages/lawyer/LawyerDashboardPage';
 import LawyerProfilePage from './pages/lawyer/LawyerProfilePage';
 import LawyerSpecializationsPage from './pages/lawyer/LawyerSpecializationsPage';
 import LawyerSlotsPage from './pages/lawyer/LawyerSlotsPage';
+import LawyerRegisterPage from './pages/lawyer/LawyerRegisterPage';
+
 const myClient = new QueryClient();
 
 function App() {
@@ -40,7 +42,7 @@ function App() {
             <Route path="login" element={<Login />} />
             <Route path="userInfo" element={<Profile />} />
             <Route path="ListOfLawyer" element={<LawyerList />} />
-
+            <Route path="lawyer/register" element={<LawyerRegisterPage />} />
           </Route>
 
           <Route path="/admin" element={<AdminProtection><LayoutAdmin /></AdminProtection>}>
@@ -51,6 +53,7 @@ function App() {
             <Route path="FAQManagement" element={<FAQManagement />} />
             <Route path="SystemNotification" element={<SystemNotification />} />
           </Route>
+
           <Route path="/lawyer/login" element={<LawyerLoginPage />} />
 
           <Route path="/lawyer" element={<LawyerLayout />}>

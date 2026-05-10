@@ -14,8 +14,13 @@ import { NavLink } from "react-router-dom";
 export default function Nav(){
     const navigate = useNavigate();
     const {user, setUser, saveUserInfo, removeUserInfo, handleLogout} = useContext(AuthContext)
+
+    const currentUser = user || {
+        name: null,
+        role: null,
+        token: null
+    };
     
-    console.log(user);
     return (<>
     <nav className="navbar navbar-expand-lg navbar-light bg-light p-3">
         <div className="container-fluid">
@@ -70,13 +75,13 @@ export default function Nav(){
                         <NavLink to="/faq" end className={({isActive})=>isActive?"nav-link active":"nav-link"}>FAQ/Question List</NavLink>
                     </li>
                 </ul>
-                {!user.token?<>
+                {!currentUser.token?<>
                 <Link to="/login" role="button" className="btn btn-primary">Signin</Link>
                 
                 </>
                 :
                 <ul className="nav navbar-nav navbar-right">
-                    {user.role !== "admin"?
+                    {currentUser.role !== "admin"?
                     <>
                     <li className="nav-item dropdown">
                         <button className="nav-link btn" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
@@ -95,10 +100,14 @@ export default function Nav(){
                         <a role="button" className="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                             <img src="/logo/iconProfile.png" className="iconImg" alt="profile" /></a>
                         <ul className="dropdown-menu dropdown-menu-end profileList">
-                            <li className="fw-bolder fs-2 text-center">{user.name}</li>
+                            <li className="fw-bolder fs-2 text-center">{currentUser.name}</li>
                             <li><hr className="dropdown-divider"></hr></li>
                             <li><button className="dropdown-item" type="button" onClick={()=>navigate("/userInfo")}>Profile</button></li>
-                            {user.role === "lawyer" && 
+                            {currentUser.role === "customer" && 
+                            <li><button className="dropdown-item" type="button" onClick={()=>{
+                                navigate("/lawyer/register")
+                            }}>Join as lawyer</button></li>}
+                            {currentUser.role === "lawyer" && 
                             <li><button className="dropdown-item" type="button" onClick={()=>{
                                 navigate("/lawyer/dashboard")
                             }}>My Lawyer Profile</button></li>}
